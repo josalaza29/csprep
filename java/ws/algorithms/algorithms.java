@@ -1,5 +1,10 @@
 package algorithms;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
+
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,11 +111,92 @@ public class algorithms {
         return mCutRodAux(A, n, raux);
     }
 
+    public static String getWrongAnswers(int N, String C) {
+        String result = "";
+        for (int i = 0; i < N; i++) {
+            char current = C.charAt(i);
+            if (current == 'A') {
+                result += "B";
+            } else {
+                result += "A";
+            }
+        }
+        return result;
+    }
+
+    public static int maxRectangle(List<Integer> heights) {
+        int max = 0;
+        Deque<Integer> pillars = new ArrayDeque<>();
+        for (int idx = 0; idx <= heights.size(); ++idx) {
+            while(!pillars.isEmpty() &&
+                isValid(heights, idx, pillars.peekFirst())) {
+                int h = heights.get(pillars.removeFirst());
+                int w = pillars.isEmpty() ? idx : idx - pillars.peekFirst()-1;
+                max = Math.max(max, h*w);
+            }
+            pillars.addFirst(idx);
+            System.out.println(pillars.toString() + "|" + max + "|" + idx);
+        }
+        return max;
+    }
+
+    public static boolean isValid(List<Integer> heights, int current, int last) {
+        return current < heights.size() ? heights.get(current) <= heights.get(last) : true;
+    }
+
+    public static List<String> fullJustify(String[] words, int maxWidth) {
+        List<String> result = new ArrayList<>();
+        List<String> currentLine = new ArrayList<>();
+        int currentWidth = 0;
+        for (String word : words) {
+            currentLine.add(word);
+            currentWidth += word.length();
+            boolean dump = currentWidth + currentLine.size() - 1 > maxWidth;
+            if (dump) {
+                currentLine.removeLast();
+                result.add(formatLine(currentLine, currentWidth - word.length(), maxWidth));
+                currentLine.clear();
+                currentLine.add(word);
+                currentWidth = word.length();
+            }
+        }
+
+        if (!currentLine.isEmpty()) {
+            result.add(formatLine(currentLine, currentLine.get(0).length(), maxWidth));
+        }
+        return result;
+    }
+
+    public static String formatLine(List<String> line, int currentWidth, int maxWidth) {
+        int missing = maxWidth - currentWidth;
+        int gaps = missing / line.size();
+        int right = missing % line.size();
+        String result = "";
+        String spaces = "";
+        for (int i = 0; i < gaps; i++) {
+            spaces += " ";
+        }
+
+        for (int i = 0; i < line.size() -1; i++) {
+            result += line.get(i) + spaces;
+            if (right > 0){
+                result += " ";
+                right--;
+            }
+        }
+        result += line.removeLast();
+        return result;
+    }
     public static void main(String[] args) {
 //        int[] sub = {13, -3, -25, 20, -3, -16, -23, 18, 20, -7, 12, -5, -22, 15, -4, 7};
 //        System.out.println(Arrays.toString(maxSub(sub, 0, sub.length - 1)));
 
-        int[] sub = {0, 1, 5, 8, 9, 10, 17, 17, 20, 24, 30};
-        System.out.println(mCutRod(sub, 4));
+        // int[] sub = {0, 1, 5, 8, 9, 10, 17, 17, 20, 24, 30};
+        // System.out.println(mCutRod(sub, 4));
+        //System.out.println(getWrongAnswers(2, "ABA"));
+        //System.out.println(maxRectangle(Arrays.stream(new int[]{1,4,2,5,6,3,2,6,6,5,2,1,3}).boxed().collect(Collectors.toList())));
+        System.out.println(fullJustify(new String[]{"This", "is", "an", "example", "of", "text", "justification."}, 16));
+        System.out.println(fullJustify(new String[]{"What","must","be","acknowledgment","shall","be"}, 16));
+        System.out.println(fullJustify(new String[]{"Science","is","what","we","understand","well","enough","to","explain","to","a","computer.","Art","is","everything","else","we","do"}, 20));
     }
 }

@@ -5,6 +5,27 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "java",
+            "name": "Aug2025",
+            "request": "launch",
+            "mainClass": "Aug2025",
+            "projectName": "csprep_399ee224"
+        },
+        {
+            "type": "java",
+            "name": "Aug2025",
+            "request": "launch",
+            "mainClass": "algorithms.Aug2025",
+            "projectName": "csprep_399ee224"
+        },
+        {
+            "type": "java",
+            "name": "algorithms",
+            "request": "launch",
+            "mainClass": "algorithms.algorithms",
+            "projectName": "csprep_399ee224"
+        },
+        {
             "type": "jdk",
             "request": "launch",
             "name": "Launch Java App"
